@@ -1,0 +1,15 @@
+node_modules/
+frontend/dist/
+backend/.venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/app/services/__pycache__/
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+backend/.devsync_keys.json
+backend/.env
+.env
+*.pyc
+*.tsbuildinfo
+.DS_Store

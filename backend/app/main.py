@@ -1,4 +1,5 @@
 import asyncio
+import os
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -78,6 +79,7 @@ def _get_or_create_default_user(db: Session) -> User:
 
 
 def get_current_user(request: Request, db: Session = Depends(get_db)) -> User:
+    _ensure_db_initialized()
     raw = request.cookies.get(settings.SESSION_COOKIE_NAME)
     if raw:
         th = hash_session_token(raw)
@@ -129,18 +131,31 @@ async def _initial_bootstrap_sync() -> None:
         db.close()
 
 
+_IS_VERCEL = bool(os.getenv("VERCEL"))
+_DB_INITIALIZED = False
+
+
+def _ensure_db_initialized() -> None:
+    global _DB_INITIALIZED
+    if not _DB_INITIALIZED:
+        init_db()
+        _DB_INITIALIZED = True
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    init_db()
+    _ensure_db_initialized()
     db = SessionLocal()
     try:
         _get_or_create_default_user(db)
     finally:
         db.close()
-    start_scheduler()
-    asyncio.create_task(_initial_bootstrap_sync())
+    if not _IS_VERCEL:
+        start_scheduler()
+        asyncio.create_task(_initial_bootstrap_sync())
     yield
-    stop_scheduler()
+    if not _IS_VERCEL:
+        stop_scheduler()
 
 
 app = FastAPI(
@@ -402,7 +417,19 @@ async def connect_profiles(
 # ---------------- Dashboard ----------------
 
 @app.get("/api/dashboard")
-def get_dashboard(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+async def get_dashboard(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    if _IS_VERCEL and (
+        (user.github_username and not user.github_last_synced_at)
+        or (user.leetcode_username and not user.leetcode_last_synced_at)
+    ):
+        try:
+            if user.github_username and not user.github_last_synced_at:
+                await sync_github_profile(db, user, trigger="startup")
+            if user.leetcode_username and not user.leetcode_last_synced_at:
+                await sync_leetcode_profile(db, user, trigger="startup")
+            run_consistency_checks(db, user, force_reports=True)
+        except Exception:
+            pass
     metrics = build_combined_metrics(db, user)
     unread_count = (
         db.query(Notification)

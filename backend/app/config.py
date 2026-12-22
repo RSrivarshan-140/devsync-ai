@@ -40,6 +40,8 @@ _DEV_KEYS = _load_or_create_dev_keys()
 
 def _normalize_database_url(raw: str | None) -> str:
     if not raw or not raw.strip():
+        if os.getenv("VERCEL"):
+            return "sqlite:////tmp/devsync.db"
         return f"sqlite:///{(BASE_DIR / 'devsync.db').as_posix()}"
     url = raw.strip()
     if url.startswith("postgres://"):

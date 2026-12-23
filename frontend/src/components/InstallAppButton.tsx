@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Download, Monitor, Smartphone } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Download, Monitor, Smartphone } from 'lucide-react';
 import { Modal } from './ui';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -15,6 +15,23 @@ export function InstallAppButton({
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const installUrl =
+    typeof window !== 'undefined'
+      ? window.location.href.replace('127.0.0.1', 'localhost')
+      : 'http://localhost:8000/';
+
+  const handleCopyUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(installUrl);
+      setCopied(true);
+      onToast?.('Copied URL — paste into Chrome or Edge to install.', 'success');
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      onToast?.(installUrl, 'success');
+    }
+  };
 
   useEffect(() => {
     const isStandalone =
@@ -81,6 +98,24 @@ export function InstallAppButton({
 
       <Modal open={guideOpen} onClose={() => setGuideOpen(false)} title="Install DevSync AI as an App">
         <div className="space-y-4 text-xs text-slate-300">
+          <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-amber-100">
+            Embedded preview tabs cannot install apps directly. Open the URL below in{' '}
+            <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> to trigger the native app installer.
+            <div className="mt-2.5 flex items-center gap-2">
+              <code className="flex-1 truncate rounded-lg bg-black/40 px-2.5 py-1.5 font-mono text-[11px] text-cyan-300">
+                {installUrl}
+              </code>
+              <button
+                type="button"
+                onClick={handleCopyUrl}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-500/25 px-2.5 py-1.5 font-semibold text-amber-100 hover:bg-amber-500/35"
+              >
+                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? 'Copied' : 'Copy'}
+              </button>
+            </div>
+          </div>
+
           <div className="flex items-start gap-3 rounded-xl border border-blue-500/20 bg-blue-500/5 p-3.5">
             <Monitor className="mt-0.5 h-5 w-5 shrink-0 text-blue-400" />
             <div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'devsync-ai-shell-v1';
+const CACHE_NAME = 'devsync-ai-shell-v2';
 const APP_SHELL = [
   '/',
   '/index.html',

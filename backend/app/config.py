@@ -69,7 +69,7 @@ class Settings:
     ).strip()
 
     DEFAULT_GITHUB_USERNAME: str = os.getenv("DEFAULT_GITHUB_USERNAME", "RSrivarshan-140").strip()
-    DEFAULT_LEETCODE_USERNAME: str = os.getenv("DEFAULT_LEETCODE_USERNAME", "R-SRIVARSHAN1").strip()
+    DEFAULT_LEETCODE_USERNAME: str = os.getenv("DEFAULT_LEETCODE_USERNAME", "R-SRIVARSHAN01").strip()
 
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "").strip()

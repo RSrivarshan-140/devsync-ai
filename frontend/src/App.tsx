@@ -62,6 +62,10 @@ export default function App() {
     loadNotifications();
 
     const params = new URLSearchParams(window.location.search);
+    const tab = params.get('tab') as NavKey | null;
+    if (tab && ['overview', 'github', 'leetcode', 'calendar', 'ai', 'automation', 'account'].includes(tab)) {
+      setActive(tab);
+    }
     const oauth = params.get('oauth');
     if (oauth === 'success') {
       showToast('Connected with GitHub OAuth successfully!', 'success');
@@ -144,6 +148,7 @@ export default function App() {
           notifications={notifications}
           onMarkRead={handleMarkRead}
           onMarkAllRead={handleMarkAllRead}
+          onToast={showToast}
         />
 
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">

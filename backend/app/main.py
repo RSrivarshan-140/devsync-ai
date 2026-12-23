@@ -1,6 +1,9 @@
 import asyncio
+import mimetypes
 import os
 from contextlib import asynccontextmanager
+
+mimetypes.add_type("application/manifest+json", ".webmanifest")
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any

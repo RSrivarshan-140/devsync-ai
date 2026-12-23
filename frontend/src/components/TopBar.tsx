@@ -1,6 +1,7 @@
 import { Bell, CheckCheck, Menu, RefreshCw } from 'lucide-react';
 import type { ConnectionStatus, NavKey, NotificationItem } from '../types';
 import { StatusPill, formatRelativeTime } from './ui';
+import { InstallAppButton } from './InstallAppButton';
 
 const PAGE_TITLES: Record<NavKey, { title: string; subtitle: string }> = {
   overview: { title: 'Unified Overview', subtitle: 'Real-time GitHub & LeetCode activity command center' },
@@ -26,6 +27,7 @@ export function TopBar({
   notifications,
   onMarkRead,
   onMarkAllRead,
+  onToast,
 }: {
   active: NavKey;
   onOpenMobile: () => void;
@@ -40,6 +42,7 @@ export function TopBar({
   notifications: NotificationItem[];
   onMarkRead: (id: number) => void;
   onMarkAllRead: () => void;
+  onToast?: (msg: string, type?: 'success' | 'error') => void;
 }) {
   const meta = PAGE_TITLES[active];
 
@@ -128,6 +131,9 @@ export function TopBar({
             </div>
           )}
         </div>
+
+        {/* Install as standalone app */}
+        <InstallAppButton onToast={onToast} />
 
         {/* Manual Sync */}
         <button

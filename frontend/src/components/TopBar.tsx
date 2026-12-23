@@ -47,17 +47,20 @@ export function TopBar({
   const meta = PAGE_TITLES[active];
 
   return (
-    <header className="glass-panel sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3.5 sm:px-6">
-      <div className="flex items-center gap-3">
+    <header
+      className="glass-panel sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2.5 border-b px-3.5 py-3 sm:gap-3 sm:px-6 sm:py-3.5"
+      style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' }}
+    >
+      <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
         <button
           onClick={onOpenMobile}
-          className="rounded-xl border border-white/10 p-2 text-slate-300 hover:bg-white/10 lg:hidden"
+          className="shrink-0 rounded-xl border border-white/10 p-2 text-slate-300 hover:bg-white/10 lg:hidden"
           aria-label="Open menu"
         >
           <Menu className="h-5 w-5" />
         </button>
-        <div>
-          <h2 className="text-lg font-bold tracking-tight text-white">{meta.title}</h2>
+        <div className="min-w-0">
+          <h2 className="truncate text-base font-bold tracking-tight text-white sm:text-lg">{meta.title}</h2>
           <p className="hidden text-xs text-slate-400 sm:block">{meta.subtitle}</p>
         </div>
       </div>
@@ -88,7 +91,7 @@ export function TopBar({
           </button>
 
           {notifOpen && (
-            <div className="glass-card absolute right-0 mt-2 w-80 overflow-hidden rounded-2xl border border-white/15 shadow-2xl sm:w-96">
+            <div className="glass-card fixed left-4 right-4 top-16 z-40 overflow-hidden rounded-2xl border border-white/15 shadow-2xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-96">
               <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3">
                 <span className="text-xs font-semibold text-white">
                   Notifications ({unreadCount} unread)

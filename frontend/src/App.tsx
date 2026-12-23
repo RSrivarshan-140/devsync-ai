@@ -4,6 +4,7 @@ import { api } from './api';
 import type { DashboardData, NavKey, NotificationItem } from './types';
 import { Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
+import { MobileNav } from './components/MobileNav';
 import { OverviewView } from './views/OverviewView';
 import { GitHubView } from './views/GitHubView';
 import { LeetCodeView } from './views/LeetCodeView';
@@ -133,7 +134,7 @@ export default function App() {
         dbLabel={data?.system.database || 'SQLite'}
       />
 
-      <div className="flex min-h-screen flex-col lg:pl-64">
+      <div className="flex min-h-screen flex-col overflow-x-hidden pb-20 lg:pb-0 lg:pl-64">
         <TopBar
           active={active}
           onOpenMobile={() => setMobileOpen(true)}
@@ -217,10 +218,17 @@ export default function App() {
         </footer>
       </div>
 
+      {/* Native-style Mobile Bottom Tab Bar */}
+      <MobileNav
+        active={active}
+        onSelect={handleSelectNav}
+        onOpenMore={() => setMobileOpen(true)}
+      />
+
       {/* Toast */}
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium shadow-2xl backdrop-blur-xl animate-slide-up ${
+          className={`fixed bottom-24 left-4 right-4 z-50 flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium shadow-2xl backdrop-blur-xl animate-slide-up sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-md ${
             toast.type === 'success'
               ? 'border-emerald-500/40 bg-emerald-950/90 text-emerald-100'
               : 'border-amber-500/40 bg-amber-950/90 text-amber-100'

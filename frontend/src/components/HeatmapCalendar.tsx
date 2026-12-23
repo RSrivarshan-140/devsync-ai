@@ -112,6 +112,7 @@ export function HeatmapCalendar({
         </div>
       </div>
 
+      <p className="text-[11px] text-slate-500 sm:hidden">← Swipe horizontally to browse all 52 weeks →</p>
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="min-h-[20px] text-slate-400">
           {hovered ? (
